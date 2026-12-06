@@ -29,6 +29,7 @@
 About::About(QWidget *parent): QDialog(parent)
 {
     ui.setupUi(this);
+    ui.mainLabel->setText(ui.mainLabel->text().replace("@IIQREMAP_VERSION@", IIQREMAP_VERSION));
 }
 
 About::~About()

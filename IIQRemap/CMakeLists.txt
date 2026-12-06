@@ -3,7 +3,9 @@ cmake_minimum_required(VERSION 3.17)
 # For MacOS only
 set(CMAKE_OSX_DEPLOYMENT_TARGET "26.0" CACHE STRING "Minimum OS X deployment version")
 
-project(IIQRemap)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION.txt")
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION.txt" IIQREMAP_VERSION LIMIT_COUNT 1)
+project(IIQRemap VERSION "${IIQREMAP_VERSION}")
 
 # Search path for cmake modules
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake/modules")
@@ -31,8 +33,12 @@ else()
     message("Couldn't find Qt")
 endif()
 
-# For LibRaw
-find_package(ZLIB)
+# Static LibRaw builds can require zlib linked by the application.
+option(IIQREMAP_LINK_ZLIB "Link zlib for LibRaw" ON)
+if(IIQREMAP_LINK_ZLIB)
+    find_package(ZLIB REQUIRED)
+    set(libraw_dependencies ZLIB::ZLIB)
+endif()
 
 # LibRaw
 find_package(LibRaw REQUIRED)
@@ -52,6 +58,7 @@ endif()
 
 # Main executable - no version on new macOS
 add_executable(IIQRemap)
+target_compile_definitions(IIQRemap PRIVATE IIQREMAP_VERSION="${PROJECT_VERSION}")
 
 # Add common include
 include_directories(common)
@@ -63,7 +70,7 @@ target_link_libraries(IIQRemap
                       Qt::Network
                       Qt::Xml
                       TBB::tbb
-                      ZLIB::ZLIB
+                      ${libraw_dependencies}
                       LibRaw::LibRaw)
 
 add_subdirectory(common)

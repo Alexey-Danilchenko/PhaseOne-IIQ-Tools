@@ -15,10 +15,10 @@
 #
 # This will define the following variables:
 #
-#   LibRaw_FOUND        - True if the system has the Foo library.
-#   LibRaw_VERSION      - The version of the Foo library which was found.
-#   LibRaw_INCLUDE_DIRS - Include directories needed to use Foo.
-#   LibRaw_LIBRARIES    - Libraries needed to link to Foo.
+#   LibRaw_FOUND        - True if the system has the LibRaw library.
+#   LibRaw_VERSION      - The version of the LibRaw library which was found.
+#   LibRaw_INCLUDE_DIRS - Include directories needed to use LibRaw.
+#   LibRaw_LIBRARIES    - Libraries needed to link to LibRaw.
 #
 # Cache Variables
 # ---------------

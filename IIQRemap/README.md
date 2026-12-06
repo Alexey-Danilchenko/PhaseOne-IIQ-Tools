@@ -9,7 +9,7 @@ does not startup properly, get the [vc_redist.x64.exe for Visual Studio 2019 fro
 
 ## Building from sources
 The build system has been ported to CMake so it should be easier to build. The dependencies for this project are (with minimum versions - those were tested):
-* QT v5.15
+* Qt 6
 * LibRaw v0.20.2
 * Intel TBB v2021.1
 

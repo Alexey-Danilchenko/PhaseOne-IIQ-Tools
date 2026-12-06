@@ -1,16 +1,14 @@
 # MacOS X specific parts of IIQRemap project
-get_target_property(IIQRemap_VERSION IIQRemap VERSION)
-
 set_target_properties(IIQRemap PROPERTIES
     MACOSX_BUNDLE                      TRUE
     MACOSX_BUNDLE_BUNDLE_NAME          IIQRemap
-    MACOSX_BUNDLE_BUNDLE_VERSION       "${IIQRemap_VERSION}"
+    MACOSX_BUNDLE_BUNDLE_VERSION       "${PROJECT_VERSION}"
     MACOSX_BUNDLE_COPYRIGHT            "© 2026 Alexey Danilchenko"
     MACOSX_BUNDLE_GUI_IDENTIFIER       com.IIQRemap
     MACOSX_BUNDLE_ICON_FILE            IIQRemap.icns
     MACOSX_BUNDLE_INFO_STRING          "Sensor defect remap application for Phase One Pxx backs"
-    MACOSX_BUNDLE_LONG_VERSION_STRING  "${IIQRemap_VERSION}"
-    MACOSX_BUNDLE_SHORT_VERSION_STRING "${IIQRemap_VERSION}"
+    MACOSX_BUNDLE_LONG_VERSION_STRING  "${PROJECT_VERSION}"
+    MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
     MACOSX_BUNDLE_INFO_PLIST           ${CMAKE_SOURCE_DIR}/mac/Info.plist
     # Since the dependencies are bundled as part of the build stages (and not at install-time), build with the install rpath
     BUILD_WITH_INSTALL_RPATH           TRUE
